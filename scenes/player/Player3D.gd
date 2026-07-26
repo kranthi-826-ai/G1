@@ -2,21 +2,21 @@ class_name Player3D
 extends CharacterBody3D
 ## Professional Third-Person Player Controller for PRISM.
 ##
-## Features smooth acceleration/deceleration, momentum, slope handling, crouch scaling,
-## camera-relative movement vectors, and state-machine transitions.
+## Features camera-relative directional movement, smooth acceleration/deceleration,
+## momentum, slope handling, crouch scaling, and state-machine transitions.
 
 @export_group("Movement Speeds")
-@export var walk_speed: float = 4.5
-@export var run_speed: float = 7.0
-@export var sprint_speed: float = 10.0
-@export var crouch_speed: float = 2.5
+@export var walk_speed: float = 4.0
+@export var run_speed: float = 6.5
+@export var sprint_speed: float = 9.5
+@export var crouch_speed: float = 2.2
 @export var jump_velocity: float = 5.5
 
 @export_group("Physics Tuning")
 @export var acceleration: float = 16.0
 @export var deceleration: float = 22.0
 @export var air_control: float = 6.0
-@export var gravity_multiplier: float = 1.2
+@export var gravity_multiplier: float = 1.25
 
 @export_group("Node Binds")
 @export var camera_rig: CameraRig3D
@@ -47,7 +47,7 @@ var _gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity", 
 
 func _ready() -> void:
 	floor_max_angle = deg_to_rad(45.0)
-	floor_snap_length = 0.2
+	floor_snap_length = 0.25
 
 
 func _physics_process(delta: float) -> void:
@@ -74,14 +74,14 @@ func _handle_ground_and_gravity(delta: float) -> void:
 			current_move_state = MoveState.LAND
 			if audio_component:
 				audio_component.play_land()
-			if camera_rig and abs(velocity.y) > 6.0:
+			if camera_rig and abs(velocity.y) > 5.5:
 				camera_rig.shake(0.25, 0.2)
 	
 	_was_on_floor = on_floor
 
 
 func _handle_movement(delta: float) -> void:
-	# Retrieve movement input vector (Touch or Keyboard WASD)
+	# Retrieve movement input vector (X: Right/Left, Y: Forward/Backward)
 	var move_input: Vector2 = Vector2.ZERO
 	if InputManager:
 		move_input = InputManager.get_movement_vector()
@@ -92,9 +92,9 @@ func _handle_movement(delta: float) -> void:
 	var target_speed: float = run_speed
 	if is_crouching:
 		target_speed = crouch_speed
-	elif is_sprinting and move_input.y < 0.1: # Forward sprint
+	elif is_sprinting and move_input.y > 0.1: # Forward sprint
 		target_speed = sprint_speed
-	elif move_input.length_squared() < 0.5:
+	elif move_input.length_squared() < 0.6 and not is_sprinting:
 		target_speed = walk_speed
 	
 	# Compute camera-relative move direction
@@ -107,8 +107,13 @@ func _handle_movement(delta: float) -> void:
 		cam_right.y = 0.0
 		cam_forward = cam_forward.normalized()
 		cam_right = cam_right.normalized()
+	else:
+		cam_forward = -global_transform.basis.z
+		cam_right = global_transform.basis.x
 	
-	var move_dir: Vector3 = (cam_right * move_input.x + cam_forward * move_input.y).normalized()
+	# W (input.y = +1) -> cam_forward, S (input.y = -1) -> -cam_forward
+	# D (input.x = +1) -> cam_right, A (input.x = -1) -> -cam_right
+	var move_dir: Vector3 = (cam_forward * move_input.y + cam_right * move_input.x).normalized()
 	
 	# Accelerate / Decelerate horizontal velocity
 	var target_vel_x: float = move_dir.x * target_speed
@@ -174,8 +179,9 @@ func _update_animation_and_audio(delta: float) -> void:
 	if audio_component:
 		audio_component.process_footsteps(delta, is_moving, is_on_floor(), is_sprinting, is_running)
 	
-	# Pass state to CharacterModel
+	# Pass state and speed to CharacterModel
 	if character_model:
+		character_model.update_movement_speed(horiz_speed)
 		if not is_on_floor():
 			if velocity.y > 0.0:
 				character_model.set_anim_state(CharacterModel.AnimState.JUMP)

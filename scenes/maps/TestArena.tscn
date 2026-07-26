@@ -1,6 +1,7 @@
-[gd_scene load_steps=14 format=3 uid="uid://prism_test_arena_001"]
+[gd_scene load_steps=15 format=3 uid="uid://prism_test_arena_001"]
 
 [ext_resource type="Script" path="res://scenes/maps/TestArena.gd" id="1_arena"]
+[ext_resource type="PackedScene" uid="uid://prism_player_3d_001" path="res://scenes/player/Player3D.tscn" id="2_player_prefab"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_env"]
 sky_top_color = Color(0.12, 0.15, 0.25, 1)
@@ -54,9 +55,10 @@ size = Vector3(6, 3, 10)
 [sub_resource type="BoxShape3D" id="BoxShape3D_ramp"]
 size = Vector3(6, 3, 10)
 
-[node name="TestArena" type="Node3D" node_paths=PackedStringArray("player_spawn")]
+[node name="TestArena" type="Node3D" node_paths=PackedStringArray("player_spawn", "player_node")]
 script = ExtResource("1_arena")
 player_spawn = NodePath("PlayerSpawn")
+player_node = NodePath("Player3D")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("Environment_arena")
@@ -66,6 +68,9 @@ transform = Transform3D(0.866025, -0.353553, 0.353553, 0, 0.707107, 0.707107, -0
 shadow_enabled = true
 
 [node name="PlayerSpawn" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+
+[node name="Player3D" parent="." instance=ExtResource("2_player_prefab")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
 
 [node name="Floor" type="StaticBody3D" parent="."]

@@ -27,6 +27,10 @@ func _ready() -> void:
 	
 	_show_random_tip()
 	set_progress(0.0)
+	
+	# If SceneManager target is set but background load was not active, start background load
+	if SceneManager and not SceneManager.is_loading and not SceneManager.target_scene_path.is_empty():
+		SceneManager.start_background_load(SceneManager.target_scene_path)
 
 
 func _process(delta: float) -> void:
@@ -38,7 +42,7 @@ func _process(delta: float) -> void:
 	
 	# Poll background load progress if SceneManager is loading
 	if SceneManager and SceneManager.is_loading:
-		var prog: float = SceneManager.poll_background_load()
+		var prog: float = SceneManager.poll_background_load(delta)
 		set_progress(prog)
 
 

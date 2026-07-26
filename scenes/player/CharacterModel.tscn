@@ -1,26 +1,49 @@
-[gd_scene load_steps=7 format=3 uid="uid://prism_character_model_001"]
+[gd_scene load_steps=12 format=3 uid="uid://prism_character_model_001"]
 
 [ext_resource type="Script" path="res://scenes/player/CharacterModel.gd" id="1_model"]
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_body"]
-albedo_color = Color(0.09, 0.11, 0.16, 1)
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_chest"]
+albedo_color = Color(0.1, 0.12, 0.18, 1)
 roughness = 0.4
-metallic = 0.6
+metallic = 0.5
 
-[sub_resource type="CapsuleMesh" id="CapsuleMesh_body"]
-material = SubResource("StandardMaterial3D_body")
-radius = 0.4
-height = 1.8
+[sub_resource type="BoxMesh" id="BoxMesh_chest"]
+material = SubResource("StandardMaterial3D_chest")
+size = Vector3(0.65, 0.75, 0.35)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_helmet"]
+albedo_color = Color(0.14, 0.16, 0.24, 1)
+roughness = 0.3
+metallic = 0.7
+
+[sub_resource type="SphereMesh" id="SphereMesh_head"]
+material = SubResource("StandardMaterial3D_helmet")
+radius = 0.22
+height = 0.44
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_visor"]
 albedo_color = Color(0.0, 0.81, 0.79, 1)
 emission_enabled = true
 emission = Color(0.0, 0.81, 0.79, 1)
-emission_energy_multiplier = 2.0
+emission_energy_multiplier = 2.5
 
 [sub_resource type="BoxMesh" id="BoxMesh_visor"]
 material = SubResource("StandardMaterial3D_visor")
-size = Vector3(0.45, 0.15, 0.3)
+size = Vector3(0.32, 0.12, 0.18)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_limbs"]
+albedo_color = Color(0.18, 0.2, 0.3, 1)
+roughness = 0.6
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_arm"]
+material = SubResource("StandardMaterial3D_limbs")
+radius = 0.09
+height = 0.65
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_leg"]
+material = SubResource("StandardMaterial3D_limbs")
+radius = 0.11
+height = 0.85
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_accent"]
 albedo_color = Color(0.423529, 0.360784, 0.905882, 1)
@@ -28,18 +51,58 @@ emission_enabled = true
 emission = Color(0.423529, 0.360784, 0.905882, 1)
 emission_energy_multiplier = 1.2
 
-[node name="CharacterModel" type="Node3D" node_paths=PackedStringArray("mesh_instance", "weapon_anchor")]
+[node name="CharacterModel" type="Node3D" node_paths=PackedStringArray("anim_root", "head_node", "chest_node", "left_arm", "right_arm", "left_leg", "right_leg", "weapon_anchor")]
 script = ExtResource("1_model")
-mesh_instance = NodePath("BodyMesh")
-weapon_anchor = NodePath("WeaponAnchor")
+anim_root = NodePath("AnimationRoot")
+head_node = NodePath("AnimationRoot/ChestMesh/HeadMesh")
+chest_node = NodePath("AnimationRoot/ChestMesh")
+left_arm = NodePath("AnimationRoot/ChestMesh/LeftArm")
+right_arm = NodePath("AnimationRoot/ChestMesh/RightArm")
+left_leg = NodePath("AnimationRoot/LeftLeg")
+right_leg = NodePath("AnimationRoot/RightLeg")
+weapon_anchor = NodePath("AnimationRoot/ChestMesh/RightArm/WeaponSocket")
 
-[node name="BodyMesh" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
-mesh = SubResource("CapsuleMesh_body")
+[node name="AnimationRoot" type="Node3D" parent="."]
 
-[node name="VisorMesh" type="MeshInstance3D" parent="BodyMesh"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0.25)
+[node name="ChestMesh" type="MeshInstance3D" parent="AnimationRoot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.15, 0)
+mesh = SubResource("BoxMesh_chest")
+
+[node name="HeadMesh" type="MeshInstance3D" parent="AnimationRoot/ChestMesh"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, 0)
+mesh = SubResource("SphereMesh_head")
+
+[node name="VisorMesh" type="MeshInstance3D" parent="AnimationRoot/ChestMesh/HeadMesh"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 0.16)
 mesh = SubResource("BoxMesh_visor")
 
-[node name="WeaponAnchor" type="Marker3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.45, 1.1, 0.35)
+[node name="LeftArm" type="Node3D" parent="AnimationRoot/ChestMesh"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.42, 0.1, 0)
+
+[node name="ArmMesh" type="MeshInstance3D" parent="AnimationRoot/ChestMesh/LeftArm"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, 0)
+mesh = SubResource("CapsuleMesh_arm")
+
+[node name="RightArm" type="Node3D" parent="AnimationRoot/ChestMesh"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.42, 0.1, 0)
+
+[node name="ArmMesh" type="MeshInstance3D" parent="AnimationRoot/ChestMesh/RightArm"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, 0)
+mesh = SubResource("CapsuleMesh_arm")
+
+[node name="WeaponSocket" type="Marker3D" parent="AnimationRoot/ChestMesh/RightArm"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, -0.45, 0.25)
+
+[node name="LeftLeg" type="Node3D" parent="AnimationRoot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2, 0.75, 0)
+
+[node name="LegMesh" type="MeshInstance3D" parent="AnimationRoot/LeftLeg"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.35, 0)
+mesh = SubResource("CapsuleMesh_leg")
+
+[node name="RightLeg" type="Node3D" parent="AnimationRoot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 0.75, 0)
+
+[node name="LegMesh" type="MeshInstance3D" parent="AnimationRoot/RightLeg"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.35, 0)
+mesh = SubResource("CapsuleMesh_leg")

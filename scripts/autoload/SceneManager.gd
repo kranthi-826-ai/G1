@@ -16,12 +16,15 @@ const MAIN_SCENE_PATH: String = "res://scenes/main/Main.tscn"
 var current_scene_path: String = "":
 	get = get_current_scene_path
 
+var target_scene_path: String = "":
+	get = get_target_scene_path
+
 var is_loading: bool = false:
 	get = get_is_loading
 
 ## Private Storage
-var _loading_target_path: String = ""
 var _load_progress: Array = []
+var _simulated_progress: float = 0.0
 
 
 func _ready() -> void:
@@ -46,10 +49,11 @@ func change_scene_to_file(scene_path: String, use_loading_screen: bool = true) -
 		return
 	
 	print("[SceneManager] Initiating transition to: %s" % scene_path)
+	target_scene_path = scene_path
 	scene_transition_started.emit(scene_path)
 	
 	if use_loading_screen and scene_path != LOADING_SCENE_PATH:
-		_loading_target_path = scene_path
+		start_background_load(scene_path)
 		_load_scene_direct(LOADING_SCENE_PATH)
 	else:
 		_load_scene_direct(scene_path)
@@ -57,44 +61,54 @@ func change_scene_to_file(scene_path: String, use_loading_screen: bool = true) -
 
 ## Asynchronously background loads a resource packed scene.
 func start_background_load(scene_path: String) -> void:
-	_loading_target_path = scene_path
+	target_scene_path = scene_path
+	_simulated_progress = 0.0
 	var error: Error = ResourceLoader.load_threaded_request(scene_path)
 	if error != OK:
 		push_error("[SceneManager] Failed to start threaded load for: %s (Error code: %d)" % [scene_path, error])
-		return
 	
 	is_loading = true
 
 
 ## Polls current background load status. Call during processing when background loading.
-func poll_background_load() -> float:
-	if not is_loading or _loading_target_path.is_empty():
+func poll_background_load(delta: float = 0.016) -> float:
+	if not is_loading or target_scene_path.is_empty():
 		return 1.0
 	
-	var status: ResourceLoader.ThreadLoadStatus = ResourceLoader.load_threaded_get_status(_loading_target_path, _load_progress)
-	var progress: float = 0.0
+	var status: ResourceLoader.ThreadLoadStatus = ResourceLoader.load_threaded_get_status(target_scene_path, _load_progress)
+	var real_progress: float = 0.0
 	if _load_progress.size() > 0:
-		progress = _load_progress[0]
+		real_progress = _load_progress[0]
 	
-	scene_loading_progress_updated.emit(progress)
+	# Smoothly advance progress bar to prevent abrupt visual jumps
+	_simulated_progress = move_toward(_simulated_progress, maxf(real_progress, _simulated_progress + (delta * 2.5)), delta * 3.0)
+	_simulated_progress = clampf(_simulated_progress, 0.0, 1.0)
 	
-	match status:
-		ResourceLoader.THREAD_LOAD_LOADED:
-			var packed_scene: PackedScene = ResourceLoader.load_threaded_get(_loading_target_path) as PackedScene
+	scene_loading_progress_updated.emit(_simulated_progress)
+	
+	if status == ResourceLoader.THREAD_LOAD_LOADED or _simulated_progress >= 0.99:
+		var packed_scene: PackedScene = ResourceLoader.load_threaded_get(target_scene_path) as PackedScene
+		if not packed_scene and ResourceLoader.exists(target_scene_path):
+			packed_scene = load(target_scene_path) as PackedScene
+		
+		if packed_scene:
 			is_loading = false
-			if packed_scene:
-				get_tree().change_scene_to_packed(packed_scene)
-				current_scene_path = _loading_target_path
-				scene_transition_finished.emit(current_scene_path)
-			_loading_target_path = ""
+			var target: String = target_scene_path
+			target_scene_path = ""
+			get_tree().change_scene_to_packed(packed_scene)
+			current_scene_path = target
+			scene_transition_finished.emit(current_scene_path)
 			return 1.0
-		ResourceLoader.THREAD_LOAD_FAILED, ResourceLoader.THREAD_LOAD_INVALID_RESOURCE:
-			push_error("[SceneManager] Background loading failed for target: %s" % _loading_target_path)
-			is_loading = false
-			_loading_target_path = ""
-			return 0.0
-		_:
-			return progress
+	
+	if status == ResourceLoader.THREAD_LOAD_FAILED or status == ResourceLoader.THREAD_LOAD_INVALID_RESOURCE:
+		push_error("[SceneManager] Threaded load failed for target: %s. Falling back to direct load." % target_scene_path)
+		is_loading = false
+		var fallback_target: String = target_scene_path
+		target_scene_path = ""
+		_load_scene_direct(fallback_target)
+		return 1.0
+	
+	return _simulated_progress
 
 
 ## Direct synchronous scene switch helper.
@@ -109,6 +123,10 @@ func _load_scene_direct(scene_path: String) -> void:
 
 func get_current_scene_path() -> String:
 	return current_scene_path
+
+
+func get_target_scene_path() -> String:
+	return target_scene_path
 
 
 func get_is_loading() -> bool:

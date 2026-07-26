@@ -39,14 +39,15 @@ func initialize() -> void:
 	print("[InputManager] Initialized successfully. Touch platform: %s" % is_touch_enabled)
 
 
-## Returns 2D movement vector from input actions.
+## Returns 2D movement vector: X = Right(+1)/Left(-1), Y = Forward(+1)/Backward(-1).
 func get_movement_vector() -> Vector2:
-	if is_touch_enabled and touch_move_vector != Vector2.ZERO:
-		return touch_move_vector
+	if touch_move_vector != Vector2.ZERO:
+		# Touch joystick returns (x: right/left, y: forward/backward)
+		return Vector2(touch_move_vector.x, -touch_move_vector.y)
 	
 	var vec: Vector2 = Vector2.ZERO
 	vec.x = Input.get_action_strength(ACTION_MOVE_RIGHT) - Input.get_action_strength(ACTION_MOVE_LEFT)
-	vec.y = Input.get_action_strength(ACTION_MOVE_BACKWARD) - Input.get_action_strength(ACTION_MOVE_FORWARD)
+	vec.y = Input.get_action_strength(ACTION_MOVE_FORWARD) - Input.get_action_strength(ACTION_MOVE_BACKWARD)
 	return vec.normalized()
 
 

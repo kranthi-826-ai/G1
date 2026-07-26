@@ -30,16 +30,26 @@ var _shake_offset: Vector3 = Vector3.ZERO
 func _ready() -> void:
 	if spring_arm:
 		spring_arm.spring_length = default_distance
-		spring_arm.add_excluded_object(get_parent())
+		if get_parent() is Node3D:
+			spring_arm.add_excluded_object(get_parent().get_rid())
 	
 	set_process_internal(true)
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event is InputEventMouseMotion and Input.get_mouse_mode() == Input.MOUSE_MODE_CAPTURED:
+	# Mouse look when captured or mouse button clicked
+	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		_yaw -= event.relative.x * mouse_sensitivity
 		_pitch -= event.relative.y * mouse_sensitivity
 		_pitch = clampf(_pitch, deg_to_rad(min_pitch), deg_to_rad(max_pitch))
+	elif event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	
+	# Touch screen drag camera look (Right half of screen)
+	elif event is InputEventScreenDrag:
+		var vp_width: float = get_viewport().get_visible_rect().size.x
+		if event.position.x > (vp_width * 0.35):
+			apply_touch_look(event.relative)
 
 
 func _process(delta: float) -> void:
