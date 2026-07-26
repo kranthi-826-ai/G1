@@ -1,0 +1,133 @@
+[gd_scene load_steps=6 format=3 uid="uid://prism_main_menu_001"]
+
+[ext_resource type="Script" path="res://scenes/ui/MainMenu.gd" id="1_menu"]
+[ext_resource type="PackedScene" uid="uid://prism_backdrop_particles_001" path="res://scenes/ui/components/BackdropParticles.tscn" id="2_bg"]
+[ext_resource type="Theme" uid="uid://prism_tactical_theme_001" path="res://themes/tactical_glass_theme.tres" id="3_theme"]
+[ext_resource type="PackedScene" uid="uid://prism_tactical_button_001" path="res://scenes/ui/components/TacticalButton.tscn" id="4_btn"]
+[ext_resource type="PackedScene" uid="uid://prism_glass_panel_001" path="res://scenes/ui/components/GlassPanel.tscn" id="5_panel"]
+
+[node name="MainMenu" type="Control" node_paths=PackedStringArray("play_btn", "custom_room_btn", "settings_btn", "profile_btn", "exit_btn", "profile_card", "version_label")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("3_theme")
+script = ExtResource("1_menu")
+play_btn = NodePath("MarginContainer/HBoxContainer/SidebarPanel/VBoxContainer/PlayBtn")
+custom_room_btn = NodePath("MarginContainer/HBoxContainer/SidebarPanel/VBoxContainer/CustomRoomBtn")
+settings_btn = NodePath("MarginContainer/HBoxContainer/SidebarPanel/VBoxContainer/SettingsBtn")
+profile_btn = NodePath("MarginContainer/HBoxContainer/SidebarPanel/VBoxContainer/ProfileBtn")
+exit_btn = NodePath("MarginContainer/HBoxContainer/SidebarPanel/VBoxContainer/ExitBtn")
+profile_card = NodePath("MarginContainer/HBoxContainer/RightContent/TopBar/ProfileCard")
+version_label = NodePath("MarginContainer/HBoxContainer/RightContent/VersionLabel")
+
+[node name="BackdropParticles" parent="." instance=ExtResource("2_bg")]
+layout_mode = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 32
+theme_override_constants/margin_bottom = 24
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 32
+
+[node name="SidebarPanel" parent="MarginContainer/HBoxContainer" instance=ExtResource("5_panel")]
+custom_minimum_size = Vector2(280, 0)
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/HBoxContainer/SidebarPanel"]
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="TitleLabel" type="Label" parent="MarginContainer/HBoxContainer/SidebarPanel/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.423529, 0.360784, 0.905882, 1)
+theme_override_colors/font_shadow_color = Color(0, 0.807843, 0.788235, 0.4)
+theme_override_constants/shadow_outline_size = 8
+theme_override_font_sizes/font_size = 36
+text = "P R I S M"
+horizontal_alignment = 1
+
+[node name="HSeparator" type="HSeparator" parent="MarginContainer/HBoxContainer/SidebarPanel/VBoxContainer"]
+layout_mode = 2
+
+[node name="PlayBtn" parent="MarginContainer/HBoxContainer/SidebarPanel/VBoxContainer" instance=ExtResource("4_btn")]
+layout_mode = 2
+text = "MATCHMAKING"
+
+[node name="CustomRoomBtn" parent="MarginContainer/HBoxContainer/SidebarPanel/VBoxContainer" instance=ExtResource("4_btn")]
+layout_mode = 2
+text = "CUSTOM ROOM"
+
+[node name="SettingsBtn" parent="MarginContainer/HBoxContainer/SidebarPanel/VBoxContainer" instance=ExtResource("4_btn")]
+layout_mode = 2
+text = "SETTINGS"
+
+[node name="ProfileBtn" parent="MarginContainer/HBoxContainer/SidebarPanel/VBoxContainer" instance=ExtResource("4_btn")]
+layout_mode = 2
+text = "PROFILE"
+
+[node name="ExitBtn" parent="MarginContainer/HBoxContainer/SidebarPanel/VBoxContainer" instance=ExtResource("4_btn")]
+layout_mode = 2
+text = "EXIT GAME"
+
+[node name="RightContent" type="VBoxContainer" parent="MarginContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="TopBar" type="HBoxContainer" parent="MarginContainer/HBoxContainer/RightContent"]
+layout_mode = 2
+alignment = 2
+
+[node name="ProfileCard" parent="MarginContainer/HBoxContainer/RightContent/TopBar" instance=ExtResource("5_panel")]
+custom_minimum_size = Vector2(240, 60)
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/HBoxContainer/RightContent/TopBar/ProfileCard"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="AvatarBox" type="ColorRect" parent="MarginContainer/HBoxContainer/RightContent/TopBar/ProfileCard/HBoxContainer"]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+size_flags_vertical = 4
+color = Color(0.423529, 0.360784, 0.905882, 0.8)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/HBoxContainer/RightContent/TopBar/ProfileCard/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+alignment = 1
+
+[node name="NameLabel" type="Label" parent="MarginContainer/HBoxContainer/RightContent/TopBar/ProfileCard/HBoxContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "COMMANDER"
+
+[node name="RankLabel" type="Label" parent="MarginContainer/HBoxContainer/RightContent/TopBar/ProfileCard/HBoxContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.992157, 0.796078, 0.431373, 1)
+theme_override_font_sizes/font_size = 12
+text = "LVL 50 • ELITE"
+
+[node name="CenterSpacer" type="Control" parent="MarginContainer/HBoxContainer/RightContent"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="VersionLabel" type="Label" parent="MarginContainer/HBoxContainer/RightContent"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.6, 0.6, 0.7, 0.6)
+theme_override_font_sizes/font_size = 12
+text = "PRISM v1.0.0-PROD • 3D MOBILE ENGINE"
+horizontal_alignment = 2

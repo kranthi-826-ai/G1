@@ -1,0 +1,45 @@
+[gd_scene load_steps=7 format=3 uid="uid://prism_character_model_001"]
+
+[ext_resource type="Script" path="res://scenes/player/CharacterModel.gd" id="1_model"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_body"]
+albedo_color = Color(0.09, 0.11, 0.16, 1)
+roughness = 0.4
+metallic = 0.6
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_body"]
+material = SubResource("StandardMaterial3D_body")
+radius = 0.4
+height = 1.8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_visor"]
+albedo_color = Color(0.0, 0.81, 0.79, 1)
+emission_enabled = true
+emission = Color(0.0, 0.81, 0.79, 1)
+emission_energy_multiplier = 2.0
+
+[sub_resource type="BoxMesh" id="BoxMesh_visor"]
+material = SubResource("StandardMaterial3D_visor")
+size = Vector3(0.45, 0.15, 0.3)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_accent"]
+albedo_color = Color(0.423529, 0.360784, 0.905882, 1)
+emission_enabled = true
+emission = Color(0.423529, 0.360784, 0.905882, 1)
+emission_energy_multiplier = 1.2
+
+[node name="CharacterModel" type="Node3D" node_paths=PackedStringArray("mesh_instance", "weapon_anchor")]
+script = ExtResource("1_model")
+mesh_instance = NodePath("BodyMesh")
+weapon_anchor = NodePath("WeaponAnchor")
+
+[node name="BodyMesh" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+mesh = SubResource("CapsuleMesh_body")
+
+[node name="VisorMesh" type="MeshInstance3D" parent="BodyMesh"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0.25)
+mesh = SubResource("BoxMesh_visor")
+
+[node name="WeaponAnchor" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.45, 1.1, 0.35)

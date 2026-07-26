@@ -1,0 +1,207 @@
+[gd_scene load_steps=5 format=3 uid="uid://prism_touch_hud_001"]
+
+[ext_resource type="Script" path="res://scenes/ui/TouchHUD.gd" id="1_hud"]
+[ext_resource type="PackedScene" uid="uid://prism_virtual_joystick_001" path="res://scenes/ui/components/VirtualJoystick.tscn" id="2_joy"]
+[ext_resource type="Theme" uid="uid://prism_tactical_theme_001" path="res://themes/tactical_glass_theme.tres" id="3_theme"]
+[ext_resource type="PackedScene" uid="uid://prism_tactical_button_001" path="res://scenes/ui/components/TacticalButton.tscn" id="4_btn"]
+
+[node name="TouchHUD" type="CanvasLayer" node_paths=PackedStringArray("joystick", "sprint_btn", "fire_btn", "aim_btn", "jump_btn", "reload_btn", "grenade_btn", "switch_weapon_btn", "crouch_btn", "pause_btn")]
+script = ExtResource("1_hud")
+joystick = NodePath("RootControl/LeftControls/VirtualJoystick")
+sprint_btn = NodePath("RootControl/LeftControls/SprintBtn")
+fire_btn = NodePath("RootControl/RightControls/FireBtn")
+aim_btn = NodePath("RootControl/RightControls/AimBtn")
+jump_btn = NodePath("RootControl/RightControls/JumpBtn")
+reload_btn = NodePath("RootControl/RightControls/ReloadBtn")
+grenade_btn = NodePath("RootControl/RightControls/GrenadeBtn")
+switch_weapon_btn = NodePath("RootControl/RightControls/SwitchBtn")
+crouch_btn = NodePath("RootControl/RightControls/CrouchBtn")
+pause_btn = NodePath("RootControl/TopControls/PauseBtn")
+
+[node name="RootControl" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("3_theme")
+
+[node name="TopControls" type="MarginContainer" parent="RootControl"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 70.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 24
+
+[node name="PauseBtn" parent="RootControl/TopControls" instance=ExtResource("4_btn")]
+custom_minimum_size = Vector2(90, 40)
+layout_mode = 2
+size_flags_horizontal = 8
+text = "PAUSE"
+
+[node name="LeftControls" type="Control" parent="RootControl"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -220.0
+offset_right = 260.0
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="VirtualJoystick" parent="RootControl/LeftControls" instance=ExtResource("2_joy")]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -80.0
+offset_top = -80.0
+offset_right = 80.0
+offset_bottom = 80.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="SprintBtn" parent="RootControl/LeftControls" instance=ExtResource("4_btn")]
+custom_minimum_size = Vector2(80, 44)
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -40.0
+offset_top = -40.0
+offset_right = 40.0
+offset_bottom = 4.0
+grow_horizontal = 2
+text = "SPRINT"
+
+[node name="RightControls" type="Control" parent="RootControl"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -340.0
+offset_top = -240.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="FireBtn" parent="RootControl/RightControls" instance=ExtResource("4_btn")]
+custom_minimum_size = Vector2(90, 90)
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -120.0
+offset_top = -120.0
+offset_right = -30.0
+offset_bottom = -30.0
+grow_horizontal = 0
+grow_vertical = 0
+text = "FIRE"
+
+[node name="AimBtn" parent="RootControl/RightControls" instance=ExtResource("4_btn")]
+custom_minimum_size = Vector2(70, 70)
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -210.0
+offset_top = -110.0
+offset_right = -140.0
+offset_bottom = -40.0
+grow_horizontal = 0
+grow_vertical = 0
+text = "AIM"
+
+[node name="JumpBtn" parent="RootControl/RightControls" instance=ExtResource("4_btn")]
+custom_minimum_size = Vector2(70, 70)
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -110.0
+offset_top = -210.0
+offset_right = -40.0
+offset_bottom = -140.0
+grow_horizontal = 0
+grow_vertical = 0
+text = "JUMP"
+
+[node name="CrouchBtn" parent="RootControl/RightControls" instance=ExtResource("4_btn")]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -290.0
+offset_top = -90.0
+offset_right = -226.0
+offset_bottom = -26.0
+grow_horizontal = 0
+grow_vertical = 0
+text = "CROUCH"
+
+[node name="ReloadBtn" parent="RootControl/RightControls" instance=ExtResource("4_btn")]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -200.0
+offset_top = -190.0
+offset_right = -136.0
+offset_bottom = -126.0
+grow_horizontal = 0
+grow_vertical = 0
+text = "RELOAD"
+
+[node name="GrenadeBtn" parent="RootControl/RightControls" instance=ExtResource("4_btn")]
+custom_minimum_size = Vector2(56, 56)
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -270.0
+offset_top = -170.0
+offset_right = -214.0
+offset_bottom = -114.0
+grow_horizontal = 0
+grow_vertical = 0
+text = "NADE"
+
+[node name="SwitchBtn" parent="RootControl/RightControls" instance=ExtResource("4_btn")]
+custom_minimum_size = Vector2(56, 56)
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -330.0
+offset_top = -160.0
+offset_right = -274.0
+offset_bottom = -104.0
+grow_horizontal = 0
+grow_vertical = 0
+text = "SWAP"

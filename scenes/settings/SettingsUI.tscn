@@ -1,0 +1,216 @@
+[gd_scene load_steps=6 format=3 uid="uid://prism_settings_ui_001"]
+
+[ext_resource type="Script" path="res://scenes/settings/SettingsUI.gd" id="1_settings"]
+[ext_resource type="PackedScene" uid="uid://prism_backdrop_particles_001" path="res://scenes/ui/components/BackdropParticles.tscn" id="2_bg"]
+[ext_resource type="Theme" uid="uid://prism_tactical_theme_001" path="res://themes/tactical_glass_theme.tres" id="3_theme"]
+[ext_resource type="PackedScene" uid="uid://prism_glass_panel_001" path="res://scenes/ui/components/GlassPanel.tscn" id="4_panel"]
+[ext_resource type="PackedScene" uid="uid://prism_tactical_button_001" path="res://scenes/ui/components/TacticalButton.tscn" id="5_btn"]
+
+[node name="SettingsUI" type="Control" node_paths=PackedStringArray("tab_bar", "graphics_container", "audio_container", "controls_container", "gameplay_container", "back_btn", "master_slider", "music_slider", "sfx_slider", "voice_slider")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("3_theme")
+script = ExtResource("1_settings")
+tab_bar = NodePath("MarginContainer/VBoxContainer/HeaderPanel/VBoxContainer/TabBar")
+graphics_container = NodePath("MarginContainer/VBoxContainer/ContentPanel/GraphicsContainer")
+audio_container = NodePath("MarginContainer/VBoxContainer/ContentPanel/AudioContainer")
+controls_container = NodePath("MarginContainer/VBoxContainer/ContentPanel/ControlsContainer")
+gameplay_container = NodePath("MarginContainer/VBoxContainer/ContentPanel/GameplayContainer")
+back_btn = NodePath("MarginContainer/VBoxContainer/HeaderPanel/VBoxContainer/HBoxContainer/BackBtn")
+master_slider = NodePath("MarginContainer/VBoxContainer/ContentPanel/AudioContainer/MasterRow/MasterSlider")
+music_slider = NodePath("MarginContainer/VBoxContainer/ContentPanel/AudioContainer/MusicRow/MusicSlider")
+sfx_slider = NodePath("MarginContainer/VBoxContainer/ContentPanel/AudioContainer/SFXRow/SFXSlider")
+voice_slider = NodePath("MarginContainer/VBoxContainer/ContentPanel/AudioContainer/VoiceRow/VoiceSlider")
+
+[node name="BackdropParticles" parent="." instance=ExtResource("2_bg")]
+layout_mode = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 32
+theme_override_constants/margin_bottom = 20
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="HeaderPanel" parent="MarginContainer/VBoxContainer" instance=ExtResource("4_panel")]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/HeaderPanel"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer/HeaderPanel/VBoxContainer"]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="MarginContainer/VBoxContainer/HeaderPanel/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.423529, 0.360784, 0.905882, 1)
+theme_override_font_sizes/font_size = 24
+text = "SYSTEM SETTINGS"
+
+[node name="BackBtn" parent="MarginContainer/VBoxContainer/HeaderPanel/VBoxContainer/HBoxContainer" instance=ExtResource("5_btn")]
+custom_minimum_size = Vector2(140, 36)
+layout_mode = 2
+text = "SAVE & EXIT"
+
+[node name="TabBar" type="TabBar" parent="MarginContainer/VBoxContainer/HeaderPanel/VBoxContainer"]
+layout_mode = 2
+current_tab = 0
+tab_count = 4
+tab_0/text = "GRAPHICS"
+tab_1/text = "AUDIO"
+tab_2/text = "CONTROLS"
+tab_3/text = "GAMEPLAY"
+
+[node name="ContentPanel" parent="MarginContainer/VBoxContainer" instance=ExtResource("4_panel")]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="GraphicsContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/ContentPanel"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="FpsRow" type="HBoxContainer" parent="MarginContainer/VBoxContainer/ContentPanel/GraphicsContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/ContentPanel/GraphicsContainer/FpsRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "TARGET FRAME RATE"
+
+[node name="Option" type="Label" parent="MarginContainer/VBoxContainer/ContentPanel/GraphicsContainer/FpsRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0.807843, 0.788235, 1)
+text = "60 FPS (TARGET)"
+
+[node name="RenderRow" type="HBoxContainer" parent="MarginContainer/VBoxContainer/ContentPanel/GraphicsContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/ContentPanel/GraphicsContainer/RenderRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "3D MOBILE RENDERER"
+
+[node name="Option" type="Label" parent="MarginContainer/VBoxContainer/ContentPanel/GraphicsContainer/RenderRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.992157, 0.796078, 0.431373, 1)
+text = "FORWARD MOBILE"
+
+[node name="AudioContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/ContentPanel"]
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="MasterRow" type="HBoxContainer" parent="MarginContainer/VBoxContainer/ContentPanel/AudioContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/ContentPanel/AudioContainer/MasterRow"]
+custom_minimum_size = Vector2(160, 0)
+layout_mode = 2
+text = "MASTER VOLUME"
+
+[node name="MasterSlider" type="HSlider" parent="MarginContainer/VBoxContainer/ContentPanel/AudioContainer/MasterRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+max_value = 1.0
+step = 0.05
+value = 1.0
+
+[node name="MusicRow" type="HBoxContainer" parent="MarginContainer/VBoxContainer/ContentPanel/AudioContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/ContentPanel/AudioContainer/MusicRow"]
+custom_minimum_size = Vector2(160, 0)
+layout_mode = 2
+text = "MUSIC VOLUME"
+
+[node name="MusicSlider" type="HSlider" parent="MarginContainer/VBoxContainer/ContentPanel/AudioContainer/MusicRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+max_value = 1.0
+step = 0.05
+value = 0.8
+
+[node name="SFXRow" type="HBoxContainer" parent="MarginContainer/VBoxContainer/ContentPanel/AudioContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/ContentPanel/AudioContainer/SFXRow"]
+custom_minimum_size = Vector2(160, 0)
+layout_mode = 2
+text = "SFX VOLUME"
+
+[node name="SFXSlider" type="HSlider" parent="MarginContainer/VBoxContainer/ContentPanel/AudioContainer/SFXRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+max_value = 1.0
+step = 0.05
+value = 1.0
+
+[node name="VoiceRow" type="HBoxContainer" parent="MarginContainer/VBoxContainer/ContentPanel/AudioContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/ContentPanel/AudioContainer/VoiceRow"]
+custom_minimum_size = Vector2(160, 0)
+layout_mode = 2
+text = "VOICE VOLUME"
+
+[node name="VoiceSlider" type="HSlider" parent="MarginContainer/VBoxContainer/ContentPanel/AudioContainer/VoiceRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+max_value = 1.0
+step = 0.05
+value = 1.0
+
+[node name="ControlsContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/ContentPanel"]
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="SensRow" type="HBoxContainer" parent="MarginContainer/VBoxContainer/ContentPanel/ControlsContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/ContentPanel/ControlsContainer/SensRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "TOUCH JOYSTICK SENSITIVITY"
+
+[node name="Option" type="Label" parent="MarginContainer/VBoxContainer/ContentPanel/ControlsContainer/SensRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0.807843, 0.788235, 1)
+text = "1.00x (DEFAULT)"
+
+[node name="GameplayContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/ContentPanel"]
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="ModeRow" type="HBoxContainer" parent="MarginContainer/VBoxContainer/ContentPanel/GameplayContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/ContentPanel/GameplayContainer/ModeRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "AUTO-RELOAD ON EMPTY"
+
+[node name="Option" type="Label" parent="MarginContainer/VBoxContainer/ContentPanel/GameplayContainer/ModeRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.423529, 0.360784, 0.905882, 1)
+text = "ENABLED"

@@ -1,0 +1,47 @@
+[gd_scene load_steps=3 format=3 uid="uid://prism_virtual_joystick_001"]
+
+[ext_resource type="Script" path="res://scenes/ui/components/VirtualJoystick.gd" id="1_joy"]
+[ext_resource type="Theme" uid="uid://prism_tactical_theme_001" path="res://themes/tactical_glass_theme.tres" id="2_theme"]
+
+[node name="VirtualJoystick" type="Control" node_paths=PackedStringArray("base_rect", "handle_rect")]
+custom_minimum_size = Vector2(160, 160)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 160.0
+offset_bottom = 160.0
+theme = ExtResource("2_theme")
+script = ExtResource("1_joy")
+base_rect = NodePath("Base")
+handle_rect = NodePath("Handle")
+
+[node name="Base" type="ColorRect" parent="."]
+custom_minimum_size = Vector2(140, 140)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -70.0
+offset_top = -70.0
+offset_right = 70.0
+offset_bottom = 70.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.1, 0.12, 0.18, 0.45)
+
+[node name="Handle" type="ColorRect" parent="."]
+custom_minimum_size = Vector2(60, 60)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -30.0
+offset_top = -30.0
+offset_right = 30.0
+offset_bottom = 30.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.423529, 0.360784, 0.905882, 0.85)

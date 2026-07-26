@@ -1,0 +1,73 @@
+[gd_scene load_steps=4 format=3 uid="uid://prism_splash_screen_001"]
+
+[ext_resource type="Script" path="res://scenes/ui/SplashScreen.gd" id="1_splash"]
+[ext_resource type="PackedScene" uid="uid://prism_backdrop_particles_001" path="res://scenes/ui/components/BackdropParticles.tscn" id="2_bg"]
+[ext_resource type="Theme" uid="uid://prism_tactical_theme_001" path="res://themes/tactical_glass_theme.tres" id="3_theme"]
+
+[node name="SplashScreen" type="Control" node_paths=PackedStringArray("logo_label", "subtitle_label", "spinner")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("3_theme")
+script = ExtResource("1_splash")
+logo_label = NodePath("CenterContainer/VBoxContainer/LogoLabel")
+subtitle_label = NodePath("CenterContainer/VBoxContainer/SubtitleLabel")
+spinner = NodePath("CenterContainer/VBoxContainer/SpinnerContainer/Spinner")
+
+[node name="BackdropParticles" parent="." instance=ExtResource("2_bg")]
+layout_mode = 1
+
+[node name="CenterContainer" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer"]
+layout_mode = 2
+theme_override_constants/separation = 24
+alignment = 1
+
+[node name="LogoLabel" type="Label" parent="CenterContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.423529, 0.360784, 0.905882, 1)
+theme_override_colors/font_shadow_color = Color(0, 0.807843, 0.788235, 0.5)
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 0
+theme_override_constants/shadow_outline_size = 12
+theme_override_font_sizes/font_size = 64
+text = "P R I S M"
+horizontal_alignment = 1
+
+[node name="SubtitleLabel" type="Label" parent="CenterContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.92, 0.94, 0.98, 0.8)
+theme_override_font_sizes/font_size = 18
+text = "TACTICAL MULTIPLAYER ARENA"
+horizontal_alignment = 1
+
+[node name="SpinnerContainer" type="Control" parent="CenterContainer/VBoxContainer"]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+
+[node name="Spinner" type="ColorRect" parent="CenterContainer/VBoxContainer/SpinnerContainer"]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -12.0
+offset_top = -12.0
+offset_right = 12.0
+offset_bottom = 12.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(12, 12)
+color = Color(0, 0.807843, 0.788235, 0.9)

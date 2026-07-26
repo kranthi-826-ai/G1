@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3 uid="uid://prism_glass_panel_001"]
+
+[ext_resource type="Theme" uid="uid://prism_tactical_theme_001" path="res://themes/tactical_glass_theme.tres" id="1_theme"]
+[ext_resource type="Script" path="res://scenes/ui/components/GlassPanel.gd" id="2_script"]
+
+[node name="GlassPanel" type="PanelContainer"]
+offset_right = 300.0
+offset_bottom = 200.0
+theme = ExtResource("1_theme")
+script = ExtResource("2_script")

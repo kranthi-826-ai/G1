@@ -1,0 +1,141 @@
+[gd_scene load_steps=6 format=3 uid="uid://prism_lobby_ui_001"]
+
+[ext_resource type="Script" path="res://scenes/lobby/LobbyUI.gd" id="1_lobby"]
+[ext_resource type="PackedScene" uid="uid://prism_backdrop_particles_001" path="res://scenes/ui/components/BackdropParticles.tscn" id="2_bg"]
+[ext_resource type="Theme" uid="uid://prism_tactical_theme_001" path="res://themes/tactical_glass_theme.tres" id="3_theme"]
+[ext_resource type="PackedScene" uid="uid://prism_glass_panel_001" path="res://scenes/ui/components/GlassPanel.tscn" id="4_panel"]
+[ext_resource type="PackedScene" uid="uid://prism_tactical_button_001" path="res://scenes/ui/components/TacticalButton.tscn" id="5_btn"]
+
+[node name="LobbyUI" type="Control" node_paths=PackedStringArray("room_code_label", "ready_btn", "start_btn", "invite_btn", "back_btn", "alpha_team_container", "bravo_team_container")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("3_theme")
+script = ExtResource("1_lobby")
+room_code_label = NodePath("MarginContainer/VBoxContainer/TopBar/RoomCodeLabel")
+ready_btn = NodePath("MarginContainer/VBoxContainer/BottomBar/HBoxContainer/ReadyBtn")
+start_btn = NodePath("MarginContainer/VBoxContainer/BottomBar/HBoxContainer/StartBtn")
+invite_btn = NodePath("MarginContainer/VBoxContainer/TopBar/InviteBtn")
+back_btn = NodePath("MarginContainer/VBoxContainer/BottomBar/HBoxContainer/BackBtn")
+alpha_team_container = NodePath("MarginContainer/VBoxContainer/MainContent/AlphaPanel/VBoxContainer/Slots")
+bravo_team_container = NodePath("MarginContainer/VBoxContainer/MainContent/BravoPanel/VBoxContainer/Slots")
+
+[node name="BackdropParticles" parent="." instance=ExtResource("2_bg")]
+layout_mode = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 32
+theme_override_constants/margin_bottom = 20
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="TopBar" parent="MarginContainer/VBoxContainer" instance=ExtResource("4_panel")]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer/TopBar"]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="MarginContainer/VBoxContainer/TopBar/HBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.423529, 0.360784, 0.905882, 1)
+theme_override_font_sizes/font_size = 20
+text = "TACTICAL LOBBY"
+
+[node name="RoomCodeLabel" type="Label" parent="MarginContainer/VBoxContainer/TopBar/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.992157, 0.796078, 0.431373, 1)
+text = "ROOM CODE: PRISM-7777"
+horizontal_alignment = 1
+
+[node name="InviteBtn" parent="MarginContainer/VBoxContainer/TopBar/HBoxContainer" instance=ExtResource("5_btn")]
+custom_minimum_size = Vector2(140, 36)
+layout_mode = 2
+text = "COPY CODE"
+
+[node name="MainContent" type="HBoxContainer" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 24
+
+[node name="AlphaPanel" parent="MarginContainer/VBoxContainer/MainContent" instance=ExtResource("4_panel")]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/MainContent/AlphaPanel"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Header" type="Label" parent="MarginContainer/VBoxContainer/MainContent/AlphaPanel/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.423529, 0.360784, 0.905882, 1)
+theme_override_font_sizes/font_size = 18
+text = "TEAM ALPHA (4)"
+
+[node name="HSeparator" type="HSeparator" parent="MarginContainer/VBoxContainer/MainContent/AlphaPanel/VBoxContainer"]
+layout_mode = 2
+
+[node name="Slots" type="VBoxContainer" parent="MarginContainer/VBoxContainer/MainContent/AlphaPanel/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 8
+
+[node name="BravoPanel" parent="MarginContainer/VBoxContainer/MainContent" instance=ExtResource("4_panel")]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/MainContent/BravoPanel"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Header" type="Label" parent="MarginContainer/VBoxContainer/MainContent/BravoPanel/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0.807843, 0.788235, 1)
+theme_override_font_sizes/font_size = 18
+text = "TEAM BRAVO (4)"
+
+[node name="HSeparator" type="HSeparator" parent="MarginContainer/VBoxContainer/MainContent/BravoPanel/VBoxContainer"]
+layout_mode = 2
+
+[node name="Slots" type="VBoxContainer" parent="MarginContainer/VBoxContainer/MainContent/BravoPanel/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 8
+
+[node name="BottomBar" parent="MarginContainer/VBoxContainer" instance=ExtResource("4_panel")]
+custom_minimum_size = Vector2(0, 60)
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer/BottomBar"]
+layout_mode = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="BackBtn" parent="MarginContainer/VBoxContainer/BottomBar/HBoxContainer" instance=ExtResource("5_btn")]
+custom_minimum_size = Vector2(160, 44)
+layout_mode = 2
+text = "LEAVE LOBBY"
+
+[node name="ReadyBtn" parent="MarginContainer/VBoxContainer/BottomBar/HBoxContainer" instance=ExtResource("5_btn")]
+custom_minimum_size = Vector2(180, 44)
+layout_mode = 2
+text = "READY"
+
+[node name="StartBtn" parent="MarginContainer/VBoxContainer/BottomBar/HBoxContainer" instance=ExtResource("5_btn")]
+custom_minimum_size = Vector2(180, 44)
+layout_mode = 2
+text = "START MATCH"
