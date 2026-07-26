@@ -1,0 +1,37 @@
+[gd_scene load_steps=5 format=3 uid="uid://prism_prop_tactical_light_001"]
+
+[ext_resource type="Material" uid="uid://prism_mat_metal_facility_001" path="res://materials/metal_facility.tres" id="1_metal"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_light_bulb"]
+albedo_color = Color(0.9, 0.95, 1, 1)
+emission_enabled = true
+emission = Color(0.85, 0.92, 1, 1)
+emission_energy_multiplier = 3.0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_fixture"]
+material = ExtResource("1_metal")
+top_radius = 0.3
+bottom_radius = 0.4
+height = 0.2
+
+[sub_resource type="SphereMesh" id="SphereMesh_bulb"]
+material = SubResource("StandardMaterial3D_light_bulb")
+radius = 0.15
+height = 0.3
+
+[node name="TacticalLight" type="Node3D"]
+
+[node name="FixtureMesh" type="MeshInstance3D" parent="."]
+mesh = SubResource("CylinderMesh_fixture")
+
+[node name="BulbMesh" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
+mesh = SubResource("SphereMesh_bulb")
+
+[node name="SpotLight3D" type="SpotLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, 1, 0, -1, -4.37114e-08, 0, -0.15, 0)
+light_color = Color(0.88, 0.93, 1, 1)
+light_energy = 4.0
+spot_range = 16.0
+spot_angle = 55.0
+shadow_enabled = true

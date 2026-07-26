@@ -11,7 +11,7 @@ extends Control
 @export var profile_card: Control
 @export var version_label: Label
 
-const TEST_ARENA_SCENE_PATH: String = "res://scenes/maps/TestArena.tscn"
+const TACTICAL_FACILITY_SCENE_PATH: String = "res://scenes/maps/TacticalFacility.tscn"
 const LOBBY_SCENE_PATH: String = "res://scenes/lobby/LobbyUI.tscn"
 const SETTINGS_SCENE_PATH: String = "res://scenes/settings/SettingsUI.tscn"
 
@@ -44,11 +44,11 @@ func _animate_menu_entry() -> void:
 
 
 func _on_play_pressed() -> void:
-	print("[MainMenu] Play button pressed. Launching 3D Test Arena...")
+	print("[MainMenu] Play button pressed. Launching Tactical Training Facility...")
 	if SceneManager:
-		SceneManager.change_scene_to_file(TEST_ARENA_SCENE_PATH, true)
+		SceneManager.change_scene_to_file(TACTICAL_FACILITY_SCENE_PATH, true)
 	else:
-		get_tree().change_scene_to_file(TEST_ARENA_SCENE_PATH)
+		get_tree().change_scene_to_file(TACTICAL_FACILITY_SCENE_PATH)
 
 
 func _on_custom_room_pressed() -> void:

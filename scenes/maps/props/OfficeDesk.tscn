@@ -1,0 +1,43 @@
+[gd_scene load_steps=8 format=3 uid="uid://prism_prop_office_desk_001"]
+
+[ext_resource type="Material" uid="uid://prism_mat_metal_facility_001" path="res://materials/metal_facility.tres" id="1_metal"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_desk"]
+material = ExtResource("1_metal")
+size = Vector3(2.4, 0.8, 1.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_desk"]
+size = Vector3(2.4, 0.8, 1.2)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_screen"]
+albedo_color = Color(0.0, 0.81, 0.79, 1)
+emission_enabled = true
+emission = Color(0.0, 0.81, 0.79, 1)
+emission_energy_multiplier = 1.8
+
+[sub_resource type="BoxMesh" id="BoxMesh_monitor"]
+material = SubResource("StandardMaterial3D_screen")
+size = Vector3(0.8, 0.5, 0.1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_monitor"]
+size = Vector3(0.8, 0.5, 0.1)
+
+[node name="OfficeDesk" type="StaticBody3D"]
+collision_layer = 1
+collision_mask = 3
+
+[node name="DeskMesh" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
+mesh = SubResource("BoxMesh_desk")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
+shape = SubResource("BoxShape3D_desk")
+
+[node name="MonitorMesh" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.05, 0)
+mesh = SubResource("BoxMesh_monitor")
+
+[node name="MonitorCollision" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.05, 0)
+shape = SubResource("BoxShape3D_monitor")

@@ -1,0 +1,7 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://prism_mat_wood_crate_001"]
+
+[resource]
+resource_name = "WoodCrate"
+albedo_color = Color(0.48, 0.35, 0.22, 1)
+roughness = 0.75
+metallic = 0.05

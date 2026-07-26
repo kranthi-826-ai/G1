@@ -1,0 +1,22 @@
+[gd_scene load_steps=4 format=3 uid="uid://prism_prop_wooden_crate_001"]
+
+[ext_resource type="Material" uid="uid://prism_mat_wood_crate_001" path="res://materials/wood_crate.tres" id="1_mat"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_crate"]
+material = ExtResource("1_mat")
+size = Vector3(1.4, 1.4, 1.4)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_crate"]
+size = Vector3(1.4, 1.4, 1.4)
+
+[node name="WoodenCrate" type="StaticBody3D"]
+collision_layer = 1
+collision_mask = 3
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
+mesh = SubResource("BoxMesh_crate")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
+shape = SubResource("BoxShape3D_crate")
