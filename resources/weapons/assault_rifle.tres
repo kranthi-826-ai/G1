@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3 uid="uid://prism_weapon_data_assault_rifle_001"]
+
+[ext_resource type="Script" path="res://scripts/weapons/WeaponData.gd" id="1_data"]
+
+[resource]
+script = ExtResource("1_data")
+weapon_id = "assault_rifle"
+weapon_name = "Assault Rifle"
+weapon_type = 0
+fire_mode = 0
+base_damage = 30.0
+headshot_multiplier = 2.0
+effective_range = 120.0
+spread_angle = 0.015
+magazine_capacity = 30
+max_reserve_ammo = 120
+fire_rate_rpm = 600.0
+reload_duration = 2.2

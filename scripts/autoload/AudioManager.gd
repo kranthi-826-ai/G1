@@ -37,14 +37,15 @@ func initialize() -> void:
 
 
 ## Plays background music track.
-func play_music(stream: AudioStream, fade_duration: float = 0.5) -> void:
-	if not stream:
+func play_music(stream: Variant, fade_duration: float = 0.5) -> void:
+	var audio_stream: AudioStream = _resolve_audio_stream(stream)
+	if not audio_stream:
 		return
 	
-	_music_player.stream = stream
+	_music_player.stream = audio_stream
 	_music_player.play()
-	music_started.emit(stream.resource_path)
-	print("[AudioManager] Playing music track: %s" % stream.resource_path)
+	music_started.emit(audio_stream.resource_path)
+	print("[AudioManager] Playing music track: %s" % audio_stream.resource_path)
 
 
 ## Stops current music track.
@@ -55,18 +56,19 @@ func stop_music() -> void:
 
 
 ## Plays a 2D sound effect using pooled players.
-func play_sfx(stream: AudioStream, pitch_scale: float = 1.0) -> void:
-	if not stream:
+func play_sfx(stream: Variant, pitch_scale: float = 1.0, _volume_db: float = 0.0) -> void:
+	var audio_stream: AudioStream = _resolve_audio_stream(stream)
+	if not audio_stream:
 		return
 	
 	var player: AudioStreamPlayer = _get_available_sfx_player()
 	if player:
-		player.stream = stream
+		player.stream = audio_stream
 		player.pitch_scale = pitch_scale
+		player.volume_db = _volume_db
 		player.play()
 
 
-## Sets linear volume for a named bus (0.0 to 1.0).
 func set_bus_volume(bus_name: String, linear_val: float) -> void:
 	_ensure_audio_buses()
 	var bus_idx: int = AudioServer.get_bus_index(bus_name)
@@ -80,7 +82,6 @@ func set_bus_volume(bus_name: String, linear_val: float) -> void:
 	volume_changed.emit(bus_name, clamped_linear)
 
 
-## Gets linear volume for a named bus (0.0 to 1.0).
 func get_bus_volume(bus_name: String) -> float:
 	_ensure_audio_buses()
 	var bus_idx: int = AudioServer.get_bus_index(bus_name)
@@ -89,6 +90,14 @@ func get_bus_volume(bus_name: String) -> float:
 	
 	var db_val: float = AudioServer.get_bus_volume_db(bus_idx)
 	return db_to_linear(db_val)
+
+
+func _resolve_audio_stream(source: Variant) -> AudioStream:
+	if source is AudioStream:
+		return source as AudioStream
+	elif source is String and ResourceLoader.exists(source as String):
+		return load(source as String) as AudioStream
+	return null
 
 
 func _setup_audio_players() -> void:

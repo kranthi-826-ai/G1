@@ -1,4 +1,4 @@
-[gd_scene load_steps=31 format=3 uid="uid://prism_tactical_facility_001"]
+[gd_scene load_steps=32 format=3 uid="uid://prism_tactical_facility_001"]
 
 [ext_resource type="Script" path="res://scenes/maps/TacticalFacility.gd" id="1_facility"]
 [ext_resource type="Material" uid="uid://prism_mat_concrete_wall_001" path="res://materials/concrete_wall.tres" id="2_wall_mat"]
@@ -12,11 +12,12 @@
 [ext_resource type="PackedScene" uid="uid://prism_prop_storage_shelf_001" path="res://scenes/maps/props/StorageShelf.tscn" id="10_shelf"]
 [ext_resource type="PackedScene" uid="uid://prism_prop_tactical_light_001" path="res://scenes/maps/props/TacticalLight.tscn" id="11_light"]
 [ext_resource type="PackedScene" uid="uid://prism_player_3d_001" path="res://scenes/player/Player3D.tscn" id="12_player"]
+[ext_resource type="PackedScene" uid="uid://prism_target_dummy_001" path="res://scenes/game/TargetDummy.tscn" id="13_dummy"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_sky"]
-sky_top_color = Color(0.05, 0.07, 0.1, 1)
-sky_horizon_color = Color(0.08, 0.1, 0.15, 1)
-ground_bottom_color = Color(0.02, 0.03, 0.05, 1)
+sky_top_color = Color(0.25, 0.35, 0.55, 1)
+sky_horizon_color = Color(0.45, 0.55, 0.70, 1)
+ground_bottom_color = Color(0.15, 0.18, 0.25, 1)
 
 [sub_resource type="Sky" id="Sky_env"]
 sky_material = SubResource("ProceduralSkyMaterial_sky")
@@ -24,12 +25,14 @@ sky_material = SubResource("ProceduralSkyMaterial_sky")
 [sub_resource type="Environment" id="Environment_facility"]
 background_mode = 2
 sky = SubResource("Sky_env")
-ambient_light_color = Color(0.15, 0.18, 0.25, 1)
-ambient_light_energy = 0.8
+ambient_light_source = 2
+ambient_light_color = Color(0.4, 0.45, 0.55, 1)
+ambient_light_energy = 2.2
 tonemap_mode = 2
+tonemap_exposure = 1.25
 glow_enabled = true
 glow_intensity = 0.6
-glow_bloom = 0.12
+glow_bloom = 0.15
 
 [sub_resource type="BoxMesh" id="BoxMesh_floor"]
 material = ExtResource("3_floor_mat")
@@ -40,10 +43,10 @@ size = Vector3(70, 1, 60)
 
 [sub_resource type="BoxMesh" id="BoxMesh_ceiling"]
 material = ExtResource("2_wall_mat")
-size = Vector3(70, 1, 60)
+size = Vector3(70, 0.4, 60)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_ceiling"]
-size = Vector3(70, 1, 60)
+size = Vector3(70, 0.4, 60)
 
 [sub_resource type="BoxMesh" id="BoxMesh_outer_wall_long"]
 material = ExtResource("2_wall_mat")
@@ -106,8 +109,8 @@ environment = SubResource("Environment_facility")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
 transform = Transform3D(0.866025, -0.353553, 0.353553, 0, 0.707107, 0.707107, -0.5, -0.612372, 0.612372, 0, 25, 0)
-light_color = Color(0.65, 0.72, 0.85, 1)
-light_energy = 0.4
+light_color = Color(0.9, 0.94, 1, 1)
+light_energy = 3.2
 shadow_enabled = true
 
 [node name="Spawns" type="Node3D" parent="."]
@@ -130,7 +133,7 @@ mesh = SubResource("BoxMesh_floor")
 shape = SubResource("BoxShape3D_floor")
 
 [node name="Ceiling" type="StaticBody3D" parent="Architecture"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.5, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8.5, 0)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Architecture/Ceiling"]
 mesh = SubResource("BoxMesh_ceiling")
@@ -308,6 +311,20 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 7.2, -5)
 
 [node name="TacticalLightControl" parent="Props" instance=ExtResource("11_light")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 7.2, -25)
+
+[node name="TargetDummies" type="Node3D" parent="."]
+
+[node name="DummyCentral" parent="TargetDummies" instance=ExtResource("13_dummy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -4)
+
+[node name="DummyRoomA" parent="TargetDummies" instance=ExtResource("13_dummy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 0, -5)
+
+[node name="DummyRoomB" parent="TargetDummies" instance=ExtResource("13_dummy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0, -5)
+
+[node name="DummyStorage" parent="TargetDummies" instance=ExtResource("13_dummy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 0, -25)
 
 [node name="Player3D" parent="." instance=ExtResource("12_player")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25, 1.5, 15)

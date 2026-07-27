@@ -3,7 +3,7 @@ extends CharacterBody3D
 ## Professional Third-Person Player Controller for PRISM.
 ##
 ## Features camera-relative directional movement, smooth acceleration/deceleration,
-## momentum, slope handling, crouch scaling, and state-machine transitions.
+## momentum, slope handling, crouch scaling, weapon manager binding, and state-machine transitions.
 
 @export_group("Movement Speeds")
 @export var walk_speed: float = 4.0
@@ -23,6 +23,7 @@ extends CharacterBody3D
 @export var character_model: CharacterModel
 @export var collision_shape: CollisionShape3D
 @export var audio_component: PlayerAudio
+@export var weapon_manager: WeaponManager
 
 ## Player Movement State Enum
 enum MoveState {
@@ -40,6 +41,7 @@ var current_move_state: MoveState = MoveState.IDLE
 var is_aiming: bool = false
 var is_crouching: bool = false
 var is_reloading: bool = false
+var current_move_direction: Vector3 = Vector3.ZERO
 
 var _was_on_floor: bool = true
 var _gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity", 9.8)
@@ -70,7 +72,6 @@ func _handle_ground_and_gravity(delta: float) -> void:
 			current_move_state = MoveState.FALL
 	else:
 		if not _was_on_floor:
-			# Just landed impact
 			current_move_state = MoveState.LAND
 			if audio_component:
 				audio_component.play_land()
@@ -81,23 +82,20 @@ func _handle_ground_and_gravity(delta: float) -> void:
 
 
 func _handle_movement(delta: float) -> void:
-	# Retrieve movement input vector (X: Right/Left, Y: Forward/Backward)
 	var move_input: Vector2 = Vector2.ZERO
 	if InputManager:
 		move_input = InputManager.get_movement_vector()
 	
 	var is_sprinting: bool = InputManager.is_action_pressed(&"sprint") if InputManager else false
 	
-	# Determine target speed
 	var target_speed: float = run_speed
 	if is_crouching:
 		target_speed = crouch_speed
-	elif is_sprinting and move_input.y > 0.1: # Forward sprint
+	elif is_sprinting and move_input.y > 0.1:
 		target_speed = sprint_speed
 	elif move_input.length_squared() < 0.6 and not is_sprinting:
 		target_speed = walk_speed
 	
-	# Compute camera-relative move direction
 	var cam_forward: Vector3 = Vector3.ZERO
 	var cam_right: Vector3 = Vector3.ZERO
 	if camera_rig:
@@ -111,11 +109,9 @@ func _handle_movement(delta: float) -> void:
 		cam_forward = -global_transform.basis.z
 		cam_right = global_transform.basis.x
 	
-	# W (input.y = +1) -> cam_forward, S (input.y = -1) -> -cam_forward
-	# D (input.x = +1) -> cam_right, A (input.x = -1) -> -cam_right
 	var move_dir: Vector3 = (cam_forward * move_input.y + cam_right * move_input.x).normalized()
+	current_move_direction = move_dir
 	
-	# Accelerate / Decelerate horizontal velocity
 	var target_vel_x: float = move_dir.x * target_speed
 	var target_vel_z: float = move_dir.z * target_speed
 	
@@ -126,12 +122,18 @@ func _handle_movement(delta: float) -> void:
 	velocity.x = lerp(velocity.x, target_vel_x, accel_rate * delta)
 	velocity.z = lerp(velocity.z, target_vel_z, accel_rate * delta)
 	
-	# Update character model facing direction & lean
-	if character_model and move_dir.length_squared() > 0.01:
-		character_model.set_facing_direction(move_dir)
-		var local_right: Vector3 = character_model.global_transform.basis.x
-		var side_dot: float = move_dir.dot(local_right)
-		character_model.set_lean(-side_dot * 0.12)
+	if character_model:
+		if is_aiming:
+			character_model.set_facing_direction(cam_forward)
+		elif move_dir.length_squared() > 0.01:
+			character_model.set_facing_direction(move_dir)
+		
+		if move_dir.length_squared() > 0.01:
+			var local_right: Vector3 = character_model.global_transform.basis.x
+			var side_dot: float = move_dir.dot(local_right)
+			character_model.set_lean(-side_dot * 0.12)
+		else:
+			character_model.set_lean(0.0)
 
 
 func _handle_crouch(delta: float) -> void:
@@ -139,7 +141,6 @@ func _handle_crouch(delta: float) -> void:
 	if crouch_pressed:
 		is_crouching = not is_crouching
 	
-	# Scale collision height dynamically when crouching
 	if collision_shape and collision_shape.shape is CapsuleShape3D:
 		var cap: CapsuleShape3D = collision_shape.shape as CapsuleShape3D
 		var target_h: float = 1.2 if is_crouching else 1.8
@@ -147,7 +148,6 @@ func _handle_crouch(delta: float) -> void:
 
 
 func _handle_actions() -> void:
-	# Jump Action
 	var jump_pressed: bool = InputManager.is_action_just_pressed(&"jump") if InputManager else false
 	if jump_pressed and is_on_floor():
 		velocity.y = jump_velocity
@@ -155,18 +155,11 @@ func _handle_actions() -> void:
 		if audio_component:
 			audio_component.play_jump()
 	
-	# Aim Action
 	var aim_held: bool = InputManager.is_action_pressed(&"aim") if InputManager else false
 	if is_aiming != aim_held:
 		is_aiming = aim_held
 		if camera_rig:
 			camera_rig.set_ads_state(is_aiming)
-	
-	# Reload Action
-	var reload_pressed: bool = InputManager.is_action_just_pressed(&"reload") if InputManager else false
-	if reload_pressed and not is_reloading:
-		is_reloading = true
-		get_tree().create_timer(1.8).timeout.connect(func(): is_reloading = false)
 
 
 func _update_animation_and_audio(delta: float) -> void:
@@ -175,11 +168,9 @@ func _update_animation_and_audio(delta: float) -> void:
 	var is_sprinting: bool = horiz_speed > (run_speed + 1.0)
 	var is_running: bool = horiz_speed > (walk_speed + 0.5)
 	
-	# Pass footstep timing to audio component
 	if audio_component:
 		audio_component.process_footsteps(delta, is_moving, is_on_floor(), is_sprinting, is_running)
 	
-	# Pass state and speed to CharacterModel
 	if character_model:
 		character_model.update_movement_speed(horiz_speed)
 		if not is_on_floor():

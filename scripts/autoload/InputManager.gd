@@ -31,6 +31,7 @@ var touch_move_vector: Vector2 = Vector2.ZERO
 
 func _ready() -> void:
 	is_touch_enabled = DisplayServer.has_feature(DisplayServer.FEATURE_TOUCHSCREEN) or OS.get_name() == "Android" or OS.get_name() == "iOS"
+	_verify_input_map()
 
 
 ## Initializes the InputManager foundation.
@@ -62,13 +63,44 @@ func is_action_just_pressed(action: StringName) -> bool:
 
 
 func _verify_input_map() -> void:
-	var required_actions: Array[StringName] = [
-		ACTION_MOVE_FORWARD, ACTION_MOVE_BACKWARD, ACTION_MOVE_LEFT, ACTION_MOVE_RIGHT,
-		ACTION_JUMP, ACTION_CROUCH, ACTION_SPRINT, ACTION_FIRE, ACTION_RELOAD,
-		ACTION_GRENADE, ACTION_AIM, ACTION_WEAPON_NEXT, ACTION_WEAPON_PREVIOUS,
-		ACTION_PAUSE, ACTION_INTERACT
-	]
+	var default_key_bindings: Dictionary = {
+		ACTION_MOVE_FORWARD: [KEY_W],
+		ACTION_MOVE_BACKWARD: [KEY_S],
+		ACTION_MOVE_LEFT: [KEY_A],
+		ACTION_MOVE_RIGHT: [KEY_D],
+		ACTION_JUMP: [KEY_SPACE],
+		ACTION_CROUCH: [KEY_C],
+		ACTION_SPRINT: [KEY_SHIFT],
+		ACTION_RELOAD: [KEY_R],
+		ACTION_GRENADE: [KEY_G],
+		ACTION_WEAPON_NEXT: [KEY_Q, KEY_1],
+		ACTION_WEAPON_PREVIOUS: [KEY_2],
+		ACTION_PAUSE: [KEY_ESCAPE],
+		ACTION_INTERACT: [KEY_F]
+	}
 	
-	for act in required_actions:
+	for act in default_key_bindings.keys():
 		if not InputMap.has_action(act):
 			InputMap.add_action(act)
+		if InputMap.action_get_events(act).is_empty():
+			for key_code in default_key_bindings[act]:
+				var ev := InputEventKey.new()
+				ev.physical_keycode = key_code
+				ev.keycode = key_code
+				InputMap.action_add_event(act, ev)
+	
+	# Fire -> Mouse Left Click
+	if not InputMap.has_action(ACTION_FIRE):
+		InputMap.add_action(ACTION_FIRE)
+	if InputMap.action_get_events(ACTION_FIRE).is_empty():
+		var fire_ev := InputEventMouseButton.new()
+		fire_ev.button_index = MOUSE_BUTTON_LEFT
+		InputMap.action_add_event(ACTION_FIRE, fire_ev)
+	
+	# Aim -> Mouse Right Click
+	if not InputMap.has_action(ACTION_AIM):
+		InputMap.add_action(ACTION_AIM)
+	if InputMap.action_get_events(ACTION_AIM).is_empty():
+		var aim_ev := InputEventMouseButton.new()
+		aim_ev.button_index = MOUSE_BUTTON_RIGHT
+		InputMap.action_add_event(ACTION_AIM, aim_ev)

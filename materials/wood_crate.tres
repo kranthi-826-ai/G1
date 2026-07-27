@@ -2,6 +2,6 @@
 
 [resource]
 resource_name = "WoodCrate"
-albedo_color = Color(0.48, 0.35, 0.22, 1)
-roughness = 0.75
+albedo_color = Color(0.72, 0.52, 0.35, 1)
+roughness = 0.65
 metallic = 0.05

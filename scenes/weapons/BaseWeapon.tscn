@@ -1,0 +1,38 @@
+[gd_scene load_steps=5 format=3 uid="uid://prism_base_weapon_001"]
+
+[ext_resource type="Script" path="res://scenes/weapons/BaseWeapon.gd" id="1_weapon"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_flash"]
+albedo_color = Color(1, 0.85, 0.4, 1)
+emission_enabled = true
+emission = Color(1, 0.85, 0.4, 1)
+emission_energy_multiplier = 4.0
+
+[sub_resource type="SphereMesh" id="SphereMesh_flash"]
+material = SubResource("StandardMaterial3D_flash")
+radius = 0.1
+height = 0.2
+
+[node name="BaseWeapon" type="Node3D" node_paths=PackedStringArray("raycast", "muzzle_point", "muzzle_light", "muzzle_mesh")]
+script = ExtResource("1_weapon")
+raycast = NodePath("RayCast3D")
+muzzle_point = NodePath("MuzzlePoint")
+muzzle_light = NodePath("MuzzlePoint/OmniLight3D")
+muzzle_mesh = NodePath("MuzzlePoint/MuzzleMesh")
+
+[node name="RayCast3D" type="RayCast3D" parent="."]
+target_position = Vector3(0, 0, -100)
+collision_mask = 5
+
+[node name="MuzzlePoint" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.6)
+
+[node name="OmniLight3D" type="OmniLight3D" parent="MuzzlePoint"]
+visible = false
+light_color = Color(1, 0.85, 0.4, 1)
+light_energy = 3.0
+omni_range = 4.0
+
+[node name="MuzzleMesh" type="MeshInstance3D" parent="MuzzlePoint"]
+visible = false
+mesh = SubResource("SphereMesh_flash")
