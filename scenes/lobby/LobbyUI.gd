@@ -11,7 +11,7 @@ extends Control
 @export var alpha_team_container: VBoxContainer
 @export var bravo_team_container: VBoxContainer
 
-const TACTICAL_FACILITY_SCENE_PATH: String = "res://scenes/maps/TacticalFacility.tscn"
+const TRAINING_FACILITY_SCENE_PATH: String = "res://scenes/maps/TrainingFacility01.tscn"
 const MAIN_MENU_SCENE_PATH: String = "res://scenes/ui/MainMenu.tscn"
 
 var _is_ready: bool = false
@@ -53,11 +53,11 @@ func _on_ready_pressed() -> void:
 
 
 func _on_start_pressed() -> void:
-	print("[LobbyUI] Host started match. Transitioning to Tactical Facility...")
+	print("[LobbyUI] Host started match. Transitioning to TrainingFacility01 Tactical Compound...")
 	if SceneManager:
-		SceneManager.change_scene_to_file(TACTICAL_FACILITY_SCENE_PATH, true)
+		SceneManager.change_scene_to_file(TRAINING_FACILITY_SCENE_PATH, true)
 	else:
-		get_tree().change_scene_to_file(TACTICAL_FACILITY_SCENE_PATH)
+		get_tree().change_scene_to_file(TRAINING_FACILITY_SCENE_PATH)
 
 
 func _on_invite_pressed() -> void:

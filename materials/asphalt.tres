@@ -1,0 +1,7 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://prism_mat_asphalt_001"]
+
+[resource]
+resource_name = "Asphalt"
+albedo_color = Color(0.2, 0.22, 0.25, 1)
+roughness = 0.85
+metallic = 0.05

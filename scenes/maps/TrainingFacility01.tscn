@@ -1,0 +1,382 @@
+[gd_scene load_steps=42 format=3 uid="uid://prism_training_facility_01"]
+
+[ext_resource type="Script" path="res://scenes/maps/TrainingFacility01.gd" id="1_facility"]
+[ext_resource type="Material" uid="uid://prism_mat_concrete_wall_001" path="res://materials/concrete_wall.tres" id="2_wall_mat"]
+[ext_resource type="Material" uid="uid://prism_mat_tile_floor_001" path="res://materials/tile_floor.tres" id="3_floor_mat"]
+[ext_resource type="Material" uid="uid://prism_mat_metal_facility_001" path="res://materials/metal_facility.tres" id="4_metal_mat"]
+[ext_resource type="Material" uid="uid://prism_mat_glass_window_001" path="res://materials/glass_window.tres" id="5_glass_mat"]
+[ext_resource type="Material" uid="uid://prism_mat_asphalt_001" path="res://materials/asphalt.tres" id="6_asphalt_mat"]
+[ext_resource type="Material" uid="uid://prism_mat_grass_001" path="res://materials/grass.tres" id="7_grass_mat"]
+[ext_resource type="Material" uid="uid://prism_mat_painted_wall_001" path="res://materials/painted_wall.tres" id="8_painted_mat"]
+[ext_resource type="PackedScene" uid="uid://prism_prop_wooden_crate_001" path="res://scenes/maps/props/WoodenCrate.tscn" id="9_wood_crate"]
+[ext_resource type="PackedScene" uid="uid://prism_prop_metal_crate_001" path="res://scenes/maps/props/MetalCrate.tscn" id="10_metal_crate"]
+[ext_resource type="PackedScene" uid="uid://prism_prop_concrete_barrier_001" path="res://scenes/maps/props/ConcreteBarrier.tscn" id="11_barrier"]
+[ext_resource type="PackedScene" uid="uid://prism_prop_office_desk_001" path="res://scenes/maps/props/OfficeDesk.tscn" id="12_desk"]
+[ext_resource type="PackedScene" uid="uid://prism_prop_storage_shelf_001" path="res://scenes/maps/props/StorageShelf.tscn" id="13_shelf"]
+[ext_resource type="PackedScene" uid="uid://prism_prop_tactical_light_001" path="res://scenes/maps/props/TacticalLight.tscn" id="14_light"]
+[ext_resource type="PackedScene" uid="uid://prism_prop_interactive_door_001" path="res://scenes/maps/props/InteractiveDoor.tscn" id="15_door"]
+[ext_resource type="PackedScene" uid="uid://prism_prop_barrel_001" path="res://scenes/maps/props/Barrel.tscn" id="16_barrel"]
+[ext_resource type="PackedScene" uid="uid://prism_prop_storage_container_001" path="res://scenes/maps/props/StorageContainer.tscn" id="17_container"]
+[ext_resource type="PackedScene" uid="uid://prism_prop_forklift_placeholder_001" path="res://scenes/maps/props/ForkliftPlaceholder.tscn" id="18_forklift"]
+[ext_resource type="PackedScene" uid="uid://prism_prop_computer_desk_001" path="res://scenes/maps/props/ComputerDesk.tscn" id="19_comp_desk"]
+[ext_resource type="PackedScene" uid="uid://prism_prop_filing_cabinet_001" path="res://scenes/maps/props/FilingCabinet.tscn" id="20_cabinet"]
+[ext_resource type="PackedScene" uid="uid://prism_prop_pallet_stack_001" path="res://scenes/maps/props/PalletStack.tscn" id="21_pallet"]
+[ext_resource type="PackedScene" uid="uid://prism_prop_emergency_light_001" path="res://scenes/maps/props/EmergencyLight.tscn" id="22_emerg_light"]
+[ext_resource type="PackedScene" uid="uid://prism_target_dummy_001" path="res://scenes/game/TargetDummy.tscn" id="23_dummy"]
+[ext_resource type="PackedScene" uid="uid://prism_player_3d_001" path="res://scenes/player/Player3D.tscn" id="24_player"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_sun"]
+sky_top_color = Color(0.2, 0.38, 0.62, 1)
+sky_horizon_color = Color(0.55, 0.65, 0.78, 1)
+ground_bottom_color = Color(0.18, 0.2, 0.24, 1)
+
+[sub_resource type="Sky" id="Sky_tf"]
+sky_material = SubResource("ProceduralSkyMaterial_sun")
+
+[sub_resource type="Environment" id="Environment_tf"]
+background_mode = 2
+sky = SubResource("Sky_tf")
+ambient_light_source = 2
+ambient_light_color = Color(0.48, 0.52, 0.6, 1)
+ambient_light_energy = 2.0
+tonemap_mode = 2
+tonemap_exposure = 1.2
+glow_enabled = true
+glow_intensity = 0.5
+
+[sub_resource type="NavigationMesh" id="NavigationMesh_compound"]
+agent_height = 1.8
+agent_radius = 0.5
+agent_max_climb = 0.4
+agent_max_slope = 45.0
+
+[sub_resource type="BoxMesh" id="BoxMesh_compound_ground"]
+material = ExtResource("6_asphalt_mat")
+size = Vector3(120, 1, 120)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_compound_ground"]
+size = Vector3(120, 1, 120)
+
+[sub_resource type="BoxMesh" id="BoxMesh_courtyard_grass"]
+material = ExtResource("7_grass_mat")
+size = Vector3(50, 0.1, 50)
+
+[sub_resource type="BoxMesh" id="BoxMesh_perim_wall_x"]
+material = ExtResource("2_wall_mat")
+size = Vector3(120, 6, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_perim_wall_x"]
+size = Vector3(120, 6, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_perim_wall_z"]
+material = ExtResource("2_wall_mat")
+size = Vector3(1, 6, 120)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_perim_wall_z"]
+size = Vector3(1, 6, 120)
+
+[sub_resource type="BoxMesh" id="BoxMesh_wh_wall_long"]
+material = ExtResource("2_wall_mat")
+size = Vector3(35, 8, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wh_wall_long"]
+size = Vector3(35, 8, 0.6)
+
+[sub_resource type="BoxMesh" id="BoxMesh_wh_wall_short"]
+material = ExtResource("2_wall_mat")
+size = Vector3(0.6, 8, 35)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wh_wall_short"]
+size = Vector3(0.6, 8, 35)
+
+[sub_resource type="PrismMesh" id="PrismMesh_stairs_large"]
+material = ExtResource("4_metal_mat")
+left_to_right = 1.0
+size = Vector3(3.5, 4.0, 8.0)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_stairs_large"]
+size = Vector3(3.5, 4.0, 8.0)
+
+[node name="TrainingFacility01" type="Node3D" node_paths=PackedStringArray("spawn_blue_team_primary", "spawn_red_team_primary")]
+script = ExtResource("1_facility")
+spawn_blue_team_primary = NodePath("Spawns/BlueTeam/BlueSpawn1")
+spawn_red_team_primary = NodePath("Spawns/RedTeam/RedSpawn1")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_tf")
+
+[node name="Sunlight" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.707107, -0.5, 0.5, 0, 0.707107, 0.707107, -0.707107, -0.5, 0.5, 0, 45, 0)
+light_color = Color(1, 0.96, 0.88, 1)
+light_energy = 2.4
+shadow_enabled = true
+shadow_bias = 0.04
+
+[node name="NavigationRegion3D" type="NavigationRegion3D" parent="."]
+navigation_mesh = SubResource("NavigationMesh_compound")
+
+[node name="CompoundFloor" type="StaticBody3D" parent="NavigationRegion3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+collision_layer = 1
+collision_mask = 3
+
+[node name="AsphaltGroundMesh" type="MeshInstance3D" parent="NavigationRegion3D/CompoundFloor"]
+mesh = SubResource("BoxMesh_compound_ground")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/CompoundFloor"]
+shape = SubResource("BoxShape3D_compound_ground")
+
+[node name="CourtyardGrass" type="MeshInstance3D" parent="NavigationRegion3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 0.05, -20)
+mesh = SubResource("BoxMesh_courtyard_grass")
+
+[node name="PerimeterWalls" type="Node3D" parent="NavigationRegion3D"]
+
+[node name="WallNorth" type="StaticBody3D" parent="NavigationRegion3D/PerimeterWalls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, -60)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="NavigationRegion3D/PerimeterWalls/WallNorth"]
+mesh = SubResource("BoxMesh_perim_wall_x")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/PerimeterWalls/WallNorth"]
+shape = SubResource("BoxShape3D_perim_wall_x")
+
+[node name="WallSouth" type="StaticBody3D" parent="NavigationRegion3D/PerimeterWalls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 60)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="NavigationRegion3D/PerimeterWalls/WallSouth"]
+mesh = SubResource("BoxMesh_perim_wall_x")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/PerimeterWalls/WallSouth"]
+shape = SubResource("BoxShape3D_perim_wall_x")
+
+[node name="WallWest" type="StaticBody3D" parent="NavigationRegion3D/PerimeterWalls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -60, 3, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="NavigationRegion3D/PerimeterWalls/WallWest"]
+mesh = SubResource("BoxMesh_perim_wall_z")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/PerimeterWalls/WallWest"]
+shape = SubResource("BoxShape3D_perim_wall_z")
+
+[node name="WallEast" type="StaticBody3D" parent="NavigationRegion3D/PerimeterWalls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 60, 3, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="NavigationRegion3D/PerimeterWalls/WallEast"]
+mesh = SubResource("BoxMesh_perim_wall_z")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/PerimeterWalls/WallEast"]
+shape = SubResource("BoxShape3D_perim_wall_z")
+
+[node name="CentralWarehouse" type="Node3D" parent="NavigationRegion3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.5, 0, -2.5)
+
+[node name="WallNorth" type="StaticBody3D" parent="NavigationRegion3D/CentralWarehouse"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, -17.5)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="NavigationRegion3D/CentralWarehouse/WallNorth"]
+mesh = SubResource("BoxMesh_wh_wall_long")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/CentralWarehouse/WallNorth"]
+shape = SubResource("BoxShape3D_wh_wall_long")
+
+[node name="WallSouth" type="StaticBody3D" parent="NavigationRegion3D/CentralWarehouse"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, 17.5)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="NavigationRegion3D/CentralWarehouse/WallSouth"]
+mesh = SubResource("BoxMesh_wh_wall_long")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/CentralWarehouse/WallSouth"]
+shape = SubResource("BoxShape3D_wh_wall_long")
+
+[node name="WallWest" type="StaticBody3D" parent="NavigationRegion3D/CentralWarehouse"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.5, 4, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="NavigationRegion3D/CentralWarehouse/WallWest"]
+mesh = SubResource("BoxMesh_wh_wall_short")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/CentralWarehouse/WallWest"]
+shape = SubResource("BoxShape3D_wh_wall_short")
+
+[node name="WallEast" type="StaticBody3D" parent="NavigationRegion3D/CentralWarehouse"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.5, 4, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="NavigationRegion3D/CentralWarehouse/WallEast"]
+mesh = SubResource("BoxMesh_wh_wall_short")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/CentralWarehouse/WallEast"]
+shape = SubResource("BoxShape3D_wh_wall_short")
+
+[node name="WarehouseProps" type="Node3D" parent="NavigationRegion3D/CentralWarehouse"]
+
+[node name="Forklift" parent="NavigationRegion3D/CentralWarehouse/WarehouseProps" instance=ExtResource("18_forklift")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0, 5)
+
+[node name="Pallets1" parent="NavigationRegion3D/CentralWarehouse/WarehouseProps" instance=ExtResource("21_pallet")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0, -8)
+
+[node name="Pallets2" parent="NavigationRegion3D/CentralWarehouse/WarehouseProps" instance=ExtResource("21_pallet")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0.9, -8)
+
+[node name="Shelf1" parent="NavigationRegion3D/CentralWarehouse/WarehouseProps" instance=ExtResource("13_shelf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0, -12)
+
+[node name="Shelf2" parent="NavigationRegion3D/CentralWarehouse/WarehouseProps" instance=ExtResource("13_shelf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0, -6)
+
+[node name="BarrelCluster" type="Node3D" parent="NavigationRegion3D/CentralWarehouse/WarehouseProps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0, 10)
+
+[node name="Barrel1" parent="NavigationRegion3D/CentralWarehouse/WarehouseProps/BarrelCluster" instance=ExtResource("16_barrel")]
+
+[node name="Barrel2" parent="NavigationRegion3D/CentralWarehouse/WarehouseProps/BarrelCluster" instance=ExtResource("16_barrel")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1, 0, 0.2)
+
+[node name="Barrel3" parent="NavigationRegion3D/CentralWarehouse/WarehouseProps/BarrelCluster" instance=ExtResource("16_barrel")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, 1.0)
+
+[node name="TacticalLight1" parent="NavigationRegion3D/CentralWarehouse" instance=ExtResource("14_light")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.8, 0)
+
+[node name="TacticalLight2" parent="NavigationRegion3D/CentralWarehouse" instance=ExtResource("14_light")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 7.8, -10)
+
+[node name="TacticalLight3" parent="NavigationRegion3D/CentralWarehouse" instance=ExtResource("14_light")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 7.8, 10)
+
+[node name="OfficeBuilding" type="Node3D" parent="NavigationRegion3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.5, 0, 22.5)
+
+[node name="WallNorth" type="StaticBody3D" parent="NavigationRegion3D/OfficeBuilding"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.5, -12.5)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="NavigationRegion3D/OfficeBuilding/WallNorth"]
+mesh = SubResource("BoxMesh_wh_wall_long")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/OfficeBuilding/WallNorth"]
+shape = SubResource("BoxShape3D_wh_wall_long")
+
+[node name="WallSouth" type="StaticBody3D" parent="NavigationRegion3D/OfficeBuilding"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.5, 12.5)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="NavigationRegion3D/OfficeBuilding/WallSouth"]
+mesh = SubResource("BoxMesh_wh_wall_long")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/OfficeBuilding/WallSouth"]
+shape = SubResource("BoxShape3D_wh_wall_long")
+
+[node name="OfficeDesks" type="Node3D" parent="NavigationRegion3D/OfficeBuilding"]
+
+[node name="Desk1" parent="NavigationRegion3D/OfficeBuilding/OfficeDesks" instance=ExtResource("19_comp_desk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0, -5)
+
+[node name="Desk2" parent="NavigationRegion3D/OfficeBuilding/OfficeDesks" instance=ExtResource("19_comp_desk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, -5)
+
+[node name="Cabinet1" parent="NavigationRegion3D/OfficeBuilding/OfficeDesks" instance=ExtResource("20_cabinet")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0, -10)
+
+[node name="Cabinet2" parent="NavigationRegion3D/OfficeBuilding/OfficeDesks" instance=ExtResource("20_cabinet")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.2, 0, -10)
+
+[node name="OfficeDoor" parent="NavigationRegion3D/OfficeBuilding" instance=ExtResource("15_door")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 12.5)
+
+[node name="TacticalLight" parent="NavigationRegion3D/OfficeBuilding" instance=ExtResource("14_light")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.8, 0)
+
+[node name="CQBKillhouse" type="Node3D" parent="NavigationRegion3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -32.5, 0, -32.5)
+
+[node name="CQBWall1" type="StaticBody3D" parent="NavigationRegion3D/CQBKillhouse"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, -10)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="NavigationRegion3D/CQBKillhouse/CQBWall1"]
+mesh = SubResource("BoxMesh_wh_wall_long")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/CQBKillhouse/CQBWall1"]
+shape = SubResource("BoxShape3D_wh_wall_long")
+
+[node name="CQBDoor" parent="NavigationRegion3D/CQBKillhouse" instance=ExtResource("15_door")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0, 0)
+
+[node name="TargetDummy1" parent="NavigationRegion3D/CQBKillhouse" instance=ExtResource("23_dummy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, -5)
+
+[node name="TargetDummy2" parent="NavigationRegion3D/CQBKillhouse" instance=ExtResource("23_dummy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, -7)
+
+[node name="ContainerYard" type="Node3D" parent="NavigationRegion3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 35)
+
+[node name="Container1" parent="NavigationRegion3D/ContainerYard" instance=ExtResource("17_container")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 0, 0)
+
+[node name="Container2" parent="NavigationRegion3D/ContainerYard" instance=ExtResource("17_container")]
+transform = Transform3D(0.866025, 0, 0.5, 0, 1, 0, -0.5, 0, 0.866025, 0, 0, 8)
+
+[node name="Container3" parent="NavigationRegion3D/ContainerYard" instance=ExtResource("17_container")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0, -4)
+
+[node name="Barrier1" parent="NavigationRegion3D/ContainerYard" instance=ExtResource("11_barrier")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0, -10)
+
+[node name="Barrier2" parent="NavigationRegion3D/ContainerYard" instance=ExtResource("11_barrier")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, -10)
+
+[node name="WatchTower" type="Node3D" parent="NavigationRegion3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -42)
+
+[node name="Stairs" type="StaticBody3D" parent="NavigationRegion3D/WatchTower"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="NavigationRegion3D/WatchTower/Stairs"]
+mesh = SubResource("PrismMesh_stairs_large")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/WatchTower/Stairs"]
+shape = SubResource("BoxShape3D_stairs_large")
+
+[node name="UndergroundTunnel" type="Node3D" parent="NavigationRegion3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25, -4, -15)
+
+[node name="EmergencyLight1" parent="NavigationRegion3D/UndergroundTunnel" instance=ExtResource("22_emerg_light")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, -10)
+
+[node name="EmergencyLight2" parent="NavigationRegion3D/UndergroundTunnel" instance=ExtResource("22_emerg_light")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 10)
+
+[node name="TunnelDoor" parent="NavigationRegion3D/UndergroundTunnel" instance=ExtResource("15_door")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 15)
+
+[node name="Spawns" type="Node3D" parent="."]
+
+[node name="BlueTeam" type="Node3D" parent="Spawns"]
+
+[node name="BlueSpawn1" type="Marker3D" parent="Spawns/BlueTeam"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -45, 1.5, 45)
+
+[node name="BlueSpawn2" type="Marker3D" parent="Spawns/BlueTeam"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -48, 1.5, 45)
+
+[node name="BlueSpawn3" type="Marker3D" parent="Spawns/BlueTeam"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -45, 1.5, 48)
+
+[node name="BlueSpawn4" type="Marker3D" parent="Spawns/BlueTeam"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -48, 1.5, 48)
+
+[node name="RedTeam" type="Node3D" parent="Spawns"]
+
+[node name="RedSpawn1" type="Marker3D" parent="Spawns/RedTeam"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 45, 1.5, -45)
+
+[node name="RedSpawn2" type="Marker3D" parent="Spawns/RedTeam"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 48, 1.5, -45)
+
+[node name="RedSpawn3" type="Marker3D" parent="Spawns/RedTeam"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 45, 1.5, -48)
+
+[node name="RedSpawn4" type="Marker3D" parent="Spawns/RedTeam"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 48, 1.5, -48)
+
+[node name="Player3D" parent="." instance=ExtResource("24_player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -45, 1.5, 45)

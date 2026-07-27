@@ -1,0 +1,33 @@
+[gd_scene load_steps=5 format=3 uid="uid://prism_prop_emergency_light_001"]
+
+[ext_resource type="Material" uid="uid://prism_mat_metal_facility_001" path="res://materials/metal_facility.tres" id="1_metal"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_emergency"]
+albedo_color = Color(1.0, 0.35, 0.1, 1)
+emission_enabled = true
+emission = Color(1.0, 0.3, 0.05, 1)
+emission_energy_multiplier = 4.0
+
+[sub_resource type="BoxMesh" id="BoxMesh_housing"]
+material = ExtResource("1_metal")
+size = Vector3(0.4, 0.25, 0.25)
+
+[sub_resource type="SphereMesh" id="SphereMesh_lens"]
+material = SubResource("StandardMaterial3D_emergency")
+radius = 0.1
+height = 0.2
+
+[node name="EmergencyLight" type="Node3D"]
+
+[node name="Housing" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_housing")
+
+[node name="Lens" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
+mesh = SubResource("SphereMesh_lens")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2, 0)
+light_color = Color(1, 0.38, 0.12, 1)
+light_energy = 3.5
+omni_range = 10.0

@@ -1,0 +1,7 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://prism_mat_painted_wall_001"]
+
+[resource]
+resource_name = "PaintedWall"
+albedo_color = Color(0.72, 0.74, 0.72, 1)
+roughness = 0.6
+metallic = 0.05

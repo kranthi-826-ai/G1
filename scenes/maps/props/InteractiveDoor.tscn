@@ -1,0 +1,71 @@
+[gd_scene load_steps=12 format=3 uid="uid://prism_prop_interactive_door_001"]
+
+[ext_resource type="Script" path="res://scenes/maps/props/InteractiveDoor.gd" id="1_script"]
+[ext_resource type="Material" uid="uid://prism_mat_metal_facility_001" path="res://materials/metal_facility.tres" id="2_metal_mat"]
+[ext_resource type="Material" uid="uid://prism_mat_wood_crate_001" path="res://materials/wood_crate.tres" id="3_wood_mat"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_panel"]
+material = ExtResource("3_wood_mat")
+size = Vector3(1.2, 2.4, 0.1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_panel"]
+size = Vector3(1.2, 2.4, 0.1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_frame_side"]
+material = ExtResource("2_metal_mat")
+size = Vector3(0.1, 2.5, 0.15)
+
+[sub_resource type="BoxMesh" id="BoxMesh_frame_top"]
+material = ExtResource("2_metal_mat")
+size = Vector3(1.4, 0.1, 0.15)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_interaction"]
+size = Vector3(2.5, 2.5, 2.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_frame_side"]
+size = Vector3(0.1, 2.5, 0.15)
+
+[node name="InteractiveDoor" type="Node3D"]
+script = ExtResource("1_script")
+
+[node name="HingeNode" type="Node3D" parent="."]
+
+[node name="DoorPanelMesh" type="MeshInstance3D" parent="HingeNode"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, 1.2, 0)
+mesh = SubResource("BoxMesh_panel")
+
+[node name="DoorStaticBody" type="StaticBody3D" parent="HingeNode"]
+collision_layer = 1
+collision_mask = 3
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HingeNode/DoorStaticBody"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, 1.2, 0)
+shape = SubResource("BoxShape3D_panel")
+
+[node name="FrameLeft" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.05, 1.25, 0)
+mesh = SubResource("BoxMesh_frame_side")
+
+[node name="FrameRight" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.25, 1.25, 0)
+mesh = SubResource("BoxMesh_frame_side")
+
+[node name="FrameTop" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, 2.45, 0)
+mesh = SubResource("BoxMesh_frame_top")
+
+[node name="InteractionArea" type="Area3D" parent="."]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="InteractionArea"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, 1.25, 0)
+shape = SubResource("BoxShape3D_interaction")
+
+[node name="PromptLabel3D" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, 2.2, 0)
+billboard = 1
+double_sided = false
+text = "[F] Open Door"
+font_size = 32
+outline_size = 6

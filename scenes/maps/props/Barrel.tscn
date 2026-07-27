@@ -1,0 +1,25 @@
+[gd_scene load_steps=5 format=3 uid="uid://prism_prop_barrel_001"]
+
+[ext_resource type="Material" uid="uid://prism_mat_metal_facility_001" path="res://materials/metal_facility.tres" id="1_metal"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_barrel"]
+material = ExtResource("1_metal")
+top_radius = 0.45
+bottom_radius = 0.45
+height = 1.1
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_barrel"]
+height = 1.1
+radius = 0.45
+
+[node name="Barrel" type="StaticBody3D"]
+collision_layer = 1
+collision_mask = 3
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, 0)
+mesh = SubResource("CylinderMesh_barrel")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, 0)
+shape = SubResource("CylinderShape3D_barrel")
